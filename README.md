@@ -76,6 +76,6 @@ Pro is unlimited active quotes, plus the freelancer's logo and accent colour on 
 
 ## FirmQuote domain and rename compatibility
 
-The public origin is https://www.firmquote.tech. The apex and legacy scopefirm.vercel.app preserve paths and queries with permanent308redirects. The GitHub repository and Vercel project retain their original names. Set NEXT_PUBLIC_SITE_URL to the canonical public origin if overriding it.
+The public origin is https://www.firmquote.tech. The apex and legacy scopefirm.vercel.app preserve paths and queries with permanent308redirects. The GitHub repository has been renamed from Scopefirm to Firmquote. Set NEXT_PUBLIC_SITE_URL to the canonical public origin if overriding it.
 
 Legacy local database filename, editor cookie prefix, recent-quote localStorage key and attribution sessionStorage key intentionally remain compatible. They are not public brand copy; changing them without migration would lose local data/access. Browser storage and cookies do not transfer between domains: existing users should reopen their saved private editor links on the new domain. The redirects preserve the editor key in the query string.
