@@ -11,7 +11,7 @@ export function proxy(request: NextRequest) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com",
     "font-src 'self' data:",
-    "connect-src 'self' https://*.clarity.ms https://c.bing.com",
+    "connect-src 'self' https://*.clarity.ms https://c.bing.com https://eu.i.posthog.com",
     "object-src 'none'",
     "base-uri 'self'",
     // Checkout redirects to the payment providers' hosted pages; a no-JS form post follows that redirect.

@@ -17,6 +17,7 @@
     "@libsql/client": "^0.18.0",
     "lucide-react": "^1.58.0",
     "next": "16.4.2",
+    "posthog-js": "^1.456.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "write-excel-file": "4.1.1",

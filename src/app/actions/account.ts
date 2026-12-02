@@ -7,6 +7,7 @@ import { clientIp } from '@/lib/client-ip';
 import { z } from 'zod';
 import { allowEvent, claimQuote, consumeLoginCode, createSession, deleteAccount, deleteSession, findOrCreateAccount, getQuote, issueLoginCode, joinProWaitlist, keyMatches, setArchived } from '@/lib/store';
 import { emailEnabled, sendLoginCode } from '@/lib/email';
+import { captureLead } from '@/lib/hubspot';
 import { editorCookie } from '@/lib/editor-cookie';
 import { accountsEnabled, anonQuoteCookie, anonQuote, clearedCookie, currentAccount, pendingEmailCookie, pendingEmailCookieOptions, referralCookie, safeNext, sessionCookie, sessionCookieOptions } from '@/lib/session';
 import type { ErrorCode } from '@/lib/errors';
@@ -53,6 +54,8 @@ export async function verifyLoginCode(form: FormData) {
   const jar = await cookies();
   const referral = jar.get(referralCookie)?.value;
   const account = await findOrCreateAccount(email.data, referral && /^[a-f0-9]{10}$/.test(referral) ? referral : null);
+  // New accounts only (created in the last two minutes): one email-only CRM record, never blocking sign-in.
+  if (Date.now() - Date.parse(String((account as { created_at?: string }).created_at)) < 120_000) await captureLead(email.data);
   jar.set(sessionCookie, await createSession(account.id, await clientIp()), sessionCookieOptions);
   const anon = await anonQuote();
   if (anon && keyMatches(await getQuote(anon.id), anon.key)) await claimQuote(anon.id, account.id);
