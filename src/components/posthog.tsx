@@ -9,7 +9,7 @@ import { safePath, scrubEvent } from '@/lib/analytics-privacy';
 // no surveys, no cookies or local storage (memory persistence), no identify() calls, and a before_send
 // filter that keeps only pageviews with a placeholder path for anything that is not a known public page.
 // The project key is public by design (write-only). NEXT_PUBLIC_POSTHOG_KEY overrides it; set it to an empty string to switch tracking off.
-const key = process.env.NEXT_PUBLIC_POSTHOG_KEY ?? 'phc_BAZywiSDFM7N6kwp4ERWhccggDZRfHRz5hfJ8tAcyD3z';
+const key = process.env.NEXT_PUBLIC_POSTHOG_KEY ?? 'phc_r3KNSWESKynbe6PCg6fQAuQyp57bzMXy4NoXtrfpwBKL';
 
 export default function PostHog() {
   const pathname = usePathname();
