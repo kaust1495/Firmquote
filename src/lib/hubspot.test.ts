@@ -17,6 +17,7 @@ describe('hubspot lead capture', () => {
   it('does nothing when switched off or given a bad email, and never throws', async () => {
     const fetchMock = vi.fn().mockRejectedValue(new Error('down'));
     vi.stubGlobal('fetch', fetchMock);
+    process.env.HUBSPOT_FORM_ID = '';
     let { captureLead } = await import('./hubspot');
     await captureLead('asha@example.com');
     expect(fetchMock).not.toHaveBeenCalled();
