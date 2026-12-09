@@ -8,9 +8,9 @@ export const metadata: Metadata = { title: 'Welcome', robots: { index: false, fo
 export const dynamic = 'force-dynamic';
 
 const screens: { kicker: string; title: string; em: string; body?: string; steps?: string[] }[] = [
-  { kicker: 'THE PROBLEM', title: 'The client asked for', em: 'one small thing.', body: 'Then another. Nothing was written down, so the extras were free and the project ran over.' },
+  { kicker: 'THE PROBLEM', title: 'The client asked for', em: 'one small thing.', body: 'Then another. Nothing was written down, so the extras went unpaid and the project ran over.' },
   { kicker: 'HOW IT WORKS', title: 'Thirty seconds,', em: 'three steps.', steps: ['Write the scope, price and revision rounds.', 'Share one link. The client accepts that exact version.', 'Extras become priced change orders.'] },
-  { kicker: 'FREE', title: 'Free to start.', em: 'No password.', body: 'Your first quote needs no account. To keep more quotes in one place, sign in with a 6-digit code we email you. Clients never need an account.' },
+  { kicker: 'SIGN IN', title: 'Sign in with', em: 'a 6-digit code.', body: 'Enter your email and we send you a 6-digit code. That code signs you in.' },
   { kicker: 'READY?', title: 'Start with', em: 'your email.', body: 'Enter your email on the next screen. If you are new, your account is created on the spot.' },
 ];
 
