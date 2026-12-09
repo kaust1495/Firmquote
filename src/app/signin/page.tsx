@@ -6,15 +6,19 @@ import { requestLoginCode, verifyLoginCode } from '@/app/actions/account';
 import { errorMessage } from '@/lib/errors';
 import { accountsEnabled, currentAccount, pendingEmailCookie, safeNext } from '@/lib/session';
 import { emailEnabled } from '@/lib/email';
+import { welcomeCookie } from '@/lib/welcome';
 
 export const metadata: Metadata = { title: 'Sign in', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
 
-export default async function SignIn({ searchParams }: { searchParams: Promise<{ next?: string; step?: string; error?: string; sent?: string }> }) {
+export default async function SignIn({ searchParams }: { searchParams: Promise<{ next?: string; step?: string; error?: string; sent?: string; w?: string }> }) {
   const sp = await searchParams, next = safeNext(sp.next), error = errorMessage(sp.error);
   if (await currentAccount()) redirect(next);
   const pending = (await cookies()).get(pendingEmailCookie)?.value;
   const codeStep = sp.step === 'code' && pending;
+  // First visit: show the welcome screens once. Anyone mid-sign-in (code step, error) or who has
+  // skipped before (cookie, or ?w=1 from the welcome flow) goes straight to the form.
+  if (!codeStep && !error && sp.w !== '1' && !(await cookies()).get(welcomeCookie)) redirect(`/welcome/1${sp.next ? `?next=${encodeURIComponent(next)}` : ''}`);
   return <main className="shell compact">
     <div className="hero small">
       <div className="eyebrow"><Mail size={14}/> SIGN IN</div>
