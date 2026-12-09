@@ -1,22 +1,22 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 
-const countWelcome = vi.fn(async () => {});
-vi.mock('@/lib/welcome', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/welcome')>()), countWelcome }));
+const mocks = vi.hoisted(() => ({ countWelcome: vi.fn(async () => {}) }));
+vi.mock('@/lib/welcome', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/welcome')>()), countWelcome: mocks.countWelcome }));
 
 import { GET } from '@/app/api/welcome/go/route';
 
 const call = (qs: string) => GET(new NextRequest(`https://www.firmquote.tech/api/welcome/go?${qs}`));
 
 describe('welcome go route', () => {
-  beforeEach(() => countWelcome.mockClear());
+  beforeEach(() => mocks.countWelcome.mockClear());
 
   it('next goes to the following screen without setting the cookie', async () => {
     const res = await call('from=2&a=next');
     expect(res.status).toBe(303);
     expect(new URL(res.headers.get('location')!).pathname).toBe('/welcome/3');
     expect(res.headers.get('set-cookie')).toBeNull();
-    expect(countWelcome).toHaveBeenCalledWith(2, 'next');
+    expect(mocks.countWelcome).toHaveBeenCalledWith(2, 'next');
   });
 
   it('skip sets the seen cookie and lands on sign-in', async () => {
@@ -25,13 +25,13 @@ describe('welcome go route', () => {
     expect(loc.pathname).toBe('/signin');
     expect(loc.searchParams.get('w')).toBe('1');
     expect(res.headers.get('set-cookie')).toContain('firmquote_welcome=1');
-    expect(countWelcome).toHaveBeenCalledWith(1, 'skip');
+    expect(mocks.countWelcome).toHaveBeenCalledWith(1, 'skip');
   });
 
   it('the last screen counts a signup start', async () => {
     const res = await call('from=4&a=signup');
     expect(new URL(res.headers.get('location')!).pathname).toBe('/signin');
-    expect(countWelcome).toHaveBeenCalledWith(4, 'signup');
+    expect(mocks.countWelcome).toHaveBeenCalledWith(4, 'signup');
   });
 
   it('next on the last screen cannot run past it', async () => {
@@ -42,7 +42,7 @@ describe('welcome go route', () => {
   it('bad input falls back to step 1 and an unknown action counts as skip', async () => {
     const res = await call('from=99&a=whatever');
     expect(new URL(res.headers.get('location')!).pathname).toBe('/signin');
-    expect(countWelcome).toHaveBeenCalledWith(1, 'skip');
+    expect(mocks.countWelcome).toHaveBeenCalledWith(1, 'skip');
   });
 
   it('only same-site next paths survive', async () => {
