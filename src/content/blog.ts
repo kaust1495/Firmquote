@@ -46,7 +46,7 @@ export const posts: Post[] = [
       { clause: 'This quote includes [2] revision rounds. A revision round is one consolidated set of feedback on the delivered work, followed by one updated version. Please gather all comments for a round into one message. New pages, features or a change of direction are not revisions and will be quoted separately as a change order before work starts. Additional revision rounds are [price] each.' },
       { h: 'How to use it without sounding rigid' },
       { p: 'Mention it once at kickoff, then apply it kindly. When a request falls outside a round, say so plainly and offer the price: “Happy to add this. It’s outside the agreed scope, so here’s a change order for it.” Most clients respect a clear line more than a vague one.' },
-      { p: 'In FirmQuote, the number of included rounds sits next to the price on the client’s approval page, and this definition is shown with it, so it is agreed before work starts.' },
+      { p: 'Your quote can carry the number of included rounds next to the price on the client’s approval page, with this definition shown alongside, so both are agreed before work starts.' },
     ],
   },
   {
@@ -72,7 +72,7 @@ export const posts: Post[] = [
       { p: 'After the work is done, the client has little reason to pay more for it. Before the work, a clear price is an easy decision, and a “no” is also useful: it tells you not to spend the time.' },
       { h: 'Keep the original scope intact' },
       { p: 'Do not edit the original quote to add extras. Keep it as the accepted baseline and add change orders on top. That way the running total always shows what was agreed at the start and what was added later.' },
-      { p: 'In FirmQuote, once a quote is accepted it locks, and each extra becomes a change order the client accepts or declines on the same link. Accepted ones show a payment button and can be tracked until you mark them paid.' },
+      { p: 'An accepted quote locks in FirmQuote, and each extra becomes a change order the client accepts or declines on the same link. Accepted ones show a payment button and stay trackable until you mark them paid.' },
     ],
     sources: [{ label: 'Squarespace Circle, State of the Web Design Industry 2026', url: 'https://pros.squarespace.com/web-design-industry-report' }],
   },
@@ -92,7 +92,7 @@ export const posts: Post[] = [
       { h: 'Keep records for export income' },
       { p: 'Money from clients abroad is export of services. Keep the invoice, the payment confirmation and whatever proof of inward remittance your bank or payment service provides. What exactly you need depends on your situation, so confirm with your bank and a chartered accountant rather than relying on a blog post.' },
       { h: 'Ask for the advance at the right moment' },
-      { p: 'The best moment is right after the client accepts the scope, while the decision is fresh. In FirmQuote, the advance appears on the client’s page as soon as they accept: a UPI button for rupee quotes from India-based freelancers, and your payment link for everyone else.' },
+      { p: 'The best moment is right after the client accepts the scope, while the decision is fresh. The advance appears on the client’s page the moment they accept: a UPI button for rupee quotes from India-based freelancers, and your payment link for everyone else.' },
     ],
   },
   {
