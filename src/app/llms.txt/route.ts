@@ -11,7 +11,7 @@ export function GET() {
     '',
     `> ${siteDescription}`,
     '',
-    'FirmQuote is a free web app for freelancers who quote fixed prices to direct clients. The freelancer writes a scope (deliverables, exclusions, price, currency, timeline, revision rounds) and shares one link. The client accepts a specific version or asks for changes, with no account. After acceptance the quote locks and extra work becomes priced change orders on the same link. Clients pay the freelancer directly by payment link, or UPI for India-based rupee quotes; FirmQuote never handles money. Freelancers can download an Excel payments sheet and calendar reminders. Quote and tracker pages are private and not indexed.',
+    'FirmQuote is a free web app for freelancers who quote fixed prices to direct clients. The freelancer writes a scope (deliverables, exclusions, price, currency, timeline, revision rounds) and shares one link. The client accepts a specific version or asks for changes, with no account. After acceptance the quote locks and extra work becomes priced change orders on the same link. Clients pay the freelancer directly by payment link, or UPI for India-based rupee quotes; FirmQuote does not process that payment. Freelancers can download an Excel payments sheet and calendar reminders. Quote and tracker pages are private and not indexed.',
     '',
     '## Pages',
     `- [Create a quote](${siteUrl}/): the quote builder`,
