@@ -16,7 +16,7 @@ export function QuoteFields({ q, defaultRegion, emailOn }: { q?: Quote; defaultR
   const hasBusiness = Boolean(q && (q.supplier_name || q.supplier_address));
   return <>
     <fieldset className="region">
-      <legend>You are based in</legend>
+      <legend style={{background:'var(--card)'}}>You are based in</legend>
       <label className="choice"><input type="radio" name="region" value="IN" defaultChecked={region === 'IN'}/> India</label>
       <label className="choice"><input type="radio" name="region" value="OTHER" defaultChecked={region === 'OTHER'}/> Elsewhere</label>
       <small>India adds GST fields and UPI details. Everything else works the same everywhere.</small>
